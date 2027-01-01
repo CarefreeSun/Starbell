@@ -48,7 +48,9 @@ public static partial class Tests {
         Expect(player.Current==Act.Idle&&h.Quick==null,"both click actions disabled");
         d.QuickChat=true;d.TouchFeedback=true;
         Directory.CreateDirectory(Path.GetDirectoryName(Raster.ArmorFile));
-        File.Copy(Host.Art(0),Raster.ArmorFile);Raster.LoadArmor();
+        using(var art=Theme.OpenPic(Host.Art(0)))
+        using(var copy=File.Create(Raster.ArmorFile))art.CopyTo(copy);
+        Raster.LoadArmor();
         var probe=new Raster(144);Animator.Paint(probe,player.Get(1,Pose.Stand),Act.Armor,3,3,5,1);
         Expect(Raster.Imported!=null&&probe.Pixels.Any(px=>(px>>24)==255),"user armor import rendering");
         File.Delete(Raster.ArmorFile);Raster.LoadArmor();Expect(Raster.Imported==null,"armor fallback");

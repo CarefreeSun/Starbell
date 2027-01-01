@@ -58,8 +58,25 @@ public class Theme : Window {
         var img=new Image{Source=bitmap,Stretch=Stretch.Uniform,Height=h,Width=w};
         RenderOptions.SetBitmapScalingMode(img,BitmapScalingMode.HighQuality);return img;
     }
+    internal static bool HasArt(string path){
+#if STANDALONE
+        return typeof(Host).Assembly.GetManifestResourceInfo("Starbell.Art."+Path.GetFileName(path))!=null;
+#else
+        return File.Exists(path);
+#endif
+    }
+    internal static Stream OpenPic(string path){
+#if STANDALONE
+        if(String.Equals(Path.GetDirectoryName(path),Path.Combine(Data.Root,"art"),StringComparison.OrdinalIgnoreCase)){
+            var asset=typeof(Host).Assembly.GetManifestResourceStream("Starbell.Art."+Path.GetFileName(path));
+            if(asset==null)throw new FileNotFoundException("缺少内置立绘",path);
+            return asset;
+        }
+#endif
+        return File.OpenRead(path);
+    }
     public static BitmapSource ReadPic(string path){
-        using(var f=File.OpenRead(path)){
+        using(var f=OpenPic(path)){
             var pic=new BitmapImage();pic.BeginInit();pic.CacheOption=BitmapCacheOption.OnLoad;pic.StreamSource=f;pic.DecodePixelHeight=900;pic.EndInit();pic.Freeze();return pic;
         }
     }

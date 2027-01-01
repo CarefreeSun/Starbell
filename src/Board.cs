@@ -162,7 +162,12 @@ public partial class Board:Theme {
             Gap(T("快捷对话可连续提交任务。开启归档后优先处理日程，也能发送论文主题或公开网址。收起窗口不影响队列，关闭后台提醒后仍可从托盘查看。",13,Muted)))),10);
         FeedbackOptions();
         Header("本地数据");
-        Add(Card(Stack(T("日程、笔记、科研归档与记忆保存在 "+Storage.Folder+" 。迁移前退出星铃，将此 data 文件夹放在新程序旁。",13,Muted),Gap(Row(Btn("打开数据目录",()=>System.Diagnostics.Process.Start("explorer.exe","\""+Storage.Folder+"\"")),Btn("导出笔记",ExportNotes),Btn("退出星铃",H.Quit,3)),14))),10);
+#if STANDALONE
+        const string hint="单文件版可直接替换程序。迁移到其他电脑前，请退出星铃并备份此目录。";
+#else
+        const string hint="迁移前退出星铃，将此 data 文件夹放在新程序旁。";
+#endif
+        Add(Card(Stack(T("日程、笔记、科研归档与记忆保存在 "+Storage.Folder+" 。"+hint,13,Muted),Gap(Row(Btn("打开数据目录",()=>System.Diagnostics.Process.Start("explorer.exe","\""+Storage.Folder+"\"")),Btn("导出笔记",ExportNotes),Btn("退出星铃",H.Quit,3)),14))),10);
     }
 }
 }

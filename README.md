@@ -1,10 +1,18 @@
 ﻿# 星铃 · 流萤桌面助手
 
-直接启动 [portable/Starbell.exe](portable/Starbell.exe)，参见[使用说明](portable/使用说明.txt)。应用不依赖 Codex、Python、Node 或第三方运行库。保留同级 art 文件夹。
+**[下载 Windows 单文件版](https://github.com/CarefreeSun/Starbell/releases/latest/download/Starbell.exe)** · [所有版本与便携 ZIP](https://github.com/CarefreeSun/Starbell/releases/latest) · [使用说明](portable/使用说明.txt)
+
+Windows 10 / 11 x64，需 .NET Framework 4.8。单文件版已内置三套皮肤，下载后双击即可启动。首次打开会进入衣橱。单击桌宠打开快捷对话，双击打开工作台，右键通知区的星形图标可退出。应用不依赖 Codex、Python 或 Node。
+
+日程、笔记、专注和桌宠动作可以离线使用。AI 功能需要在设置中选择自己的密钥文件，调用可能产生费用。屏幕采样默认关闭，开启后会向配置的 AI 服务发送截图。请勿把密钥或个人数据目录一起分享。
+
+单文件版使用独立的数据目录，同一 Windows 用户更换下载位置或更新 EXE 后仍可读取原记录。优先使用可写的 D 盘，否则使用 `%LOCALAPPDATA%\Starbell\Standalone\data`。在设置中点击「打开数据目录」查看实际位置。便携版与单文件版的数据分开存放。便携版需完整解压，保留与 `Starbell.exe` 同级的 `art` 文件夹。
+
+本项目为非官方同人作品，与原作发行方无关联。角色及相关作品权利归原权利人所有。
 
 ## 构建与验证
 
-Windows 10 或 11 x64，.NET Framework 4.8。在本目录的 PowerShell 执行以下命令。重编译前先退出正在运行的实例。
+在本目录的 PowerShell 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Standalone` 生成内置素材的 `dist\Starbell.exe`。省略 `-Standalone` 则编译便携版到 `portable`。重编译前先退出要覆盖的实例。
 
 涉及 AI 的功能验收默认使用 Astra 真实联网。快捷对话队列使用 `--verify-queue`，会通过默认密钥调用模型和公开论文索引，产生 API 费用。每轮使用独立的测试目录、虚构记录和随机代号。请同时检查新报告末尾的 `Failures 0` 和退出码。若其他检查进程持有互斥锁，本次可能未实际执行。离线检查 `--verify` 可另外用于补充边界回归。
 

@@ -54,14 +54,21 @@ public static partial class Tests {
     public static void Run(Host h,string path){
         Directory.CreateDirectory(path);
         Icon(Path.Combine(path,"star.ico"));
+#if !STANDALONE
         string src=Path.Combine(Data.Root,"art");
+#endif
         Data.Root=Path.Combine(path,Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.Combine(Data.Root,"art"));
+#if STANDALONE
+        Expect(typeof(Host).Assembly.GetManifestResourceNames().Count(n=>n.StartsWith("Starbell.Art."))==16,
+            "single executable contains all 16 built-in poses");
+#else
         foreach(var f in Directory.GetFiles(src,"*.png"))File.Copy(f,Path.Combine(Data.Root,"art",Path.GetFileName(f)));
+#endif
         // Offline verification must never inherit the installation's credential path.
         h.D=new Data{KeyFile=Path.Combine(Data.Root,"offline-test-no-key")};h.Init();
         for(int i=0;i<3;i++){
-            Expect(File.Exists(Host.Special(i)),"artwork "+i);
+            Expect(Theme.HasArt(Host.Special(i)),"artwork "+i);
             h.Change(i,"special");Expect(Data.Load().Posture=="special"&&Data.Load().Look==i,"pose restore "+i);
         }
         h.Change(0);

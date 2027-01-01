@@ -53,6 +53,11 @@ public partial class Host:Application {
                 if(queueTest)return QueueLive.Run(h,report);
                 if(quickTest)return QuickLive.Run(h,report);
                 if(check){Tests.Run(h,report);return 0;}
+#if STANDALONE
+                // Download location and executable name may change between releases.
+                Data.Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Starbell","Standalone");
+                Directory.CreateDirectory(Data.Root);
+#endif
                 Storage.Initialize();h.D=Data.Load();
                 h.D.NewDay();
                 h.Init();
@@ -87,7 +92,7 @@ public partial class Host:Application {
     public BitmapSource Still(int i,string pose){
         if(pose=="stand")return Looks[i];
         if(File.Exists(Custom(i,pose)))return Theme.ReadPic(Custom(i,pose));
-        if(File.Exists(Special(i)))return Theme.ReadPic(Special(i));
+        if(Theme.HasArt(Special(i)))return Theme.ReadPic(Special(i));
         return Looks[i];
     }
     public void Change(int i,string pose="stand"){
